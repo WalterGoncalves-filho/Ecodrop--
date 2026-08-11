@@ -2,6 +2,8 @@ from pydantic_settings import BaseSettings
 from pathlib import Path
 from typing import Literal
 
+from sqlalchemy.engine import URL
+
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
 
@@ -12,6 +14,11 @@ class Settings(BaseSettings):
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
     DB_NAME: str = "ecodrop_db"
+    # "prefer" funciona tanto local (Docker, sem SSL) quanto na maioria dos
+    # provedores gerenciados. Alguns poolers (ex.: Supavisor do Supabase)
+    # exigem SSL explícito para identificar o tenant — nesses casos, defina
+    # DB_SSLMODE=require no .env/variáveis de ambiente daquele serviço.
+    DB_SSLMODE: str = "prefer"
 
     @property
     def DATABASE_URL(self) -> str:
@@ -19,10 +26,23 @@ class Settings(BaseSettings):
         engine = self.DB_ENGINE
         if engine == "mysql":
             driver = "mysql+pymysql"
+            query = {}
         else:
             driver = "postgresql"
+            query = {"sslmode": self.DB_SSLMODE}
 
-        return f"{driver}://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        # Usa URL.create em vez de f-string: escapa corretamente caracteres
+        # especiais na senha (@, :, /, %, etc.) para não quebrar o parsing
+        # da connection string.
+        return URL.create(
+            drivername=driver,
+            username=self.DB_USER,
+            password=self.DB_PASSWORD,
+            host=self.DB_HOST,
+            port=self.DB_PORT,
+            database=self.DB_NAME,
+            query=query,
+        ).render_as_string(hide_password=False)
 
     SECRET_KEY: str
     ALGORITHM: str = "HS256"
