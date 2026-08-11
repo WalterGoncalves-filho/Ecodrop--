@@ -1079,9 +1079,19 @@ body {
 }
 .perf-hd {
   background: linear-gradient(140deg, var(--g1), var(--terra));
-  padding: 42px 22px 30px;
+  padding: 22px 22px 30px;
   text-align: center;
   flex-shrink: 0;
+  position: relative;
+}
+.perf-hd-logo {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
 }
 .perf-av {
   width: 78px;
@@ -1111,6 +1121,12 @@ body {
 }
 .perf-av.has-photo span {
   display: none;
+}
+.perf-av span {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
 }
 .profile-photo-actions {
   display: flex;

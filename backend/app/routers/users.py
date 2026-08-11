@@ -5,7 +5,7 @@ from app.core.dependencies import get_current_user
 from app.database import get_db
 from app.models.user import User
 from app.repositories.user_repo import user_repo
-from app.schemas.user import UserResponse, UserUpdate, UserStats, ChangePasswordRequest
+from app.schemas.user import UserResponse, UserUpdate, UserStats, ChangePasswordRequest, UpdatePhotoRequest
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -37,6 +37,15 @@ def get_stats(db: Session = Depends(get_db), current_user: User = Depends(get_cu
         total_agendamentos=total_ag,
         missoes_concluidas=missoes_ok,
     )
+
+
+@router.patch("/me/foto", response_model=UserResponse)
+def update_foto(
+    data: UpdatePhotoRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return user_repo.update(db, current_user, {"foto_url": data.foto_url})
 
 
 @router.patch("/me/password")

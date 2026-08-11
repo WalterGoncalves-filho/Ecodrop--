@@ -60,6 +60,7 @@ const api = {
   async getStats() { return this._get('/users/me/stats'); },
   async updateMe(data) { return this._put('/users/me', data); },
   async changePassword(data) { return this._patch('/users/me/password', data); },
+  async updateFoto(foto_url) { return this._patch('/users/me/foto', { foto_url }); },
 
   // Voucher / Carteira
   async getSaldo() { return this._get('/vouchers/saldo'); },

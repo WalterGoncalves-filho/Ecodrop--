@@ -1,4 +1,4 @@
-from sqlalchemy import CHAR, DECIMAL, Enum, String, UniqueConstraint
+from sqlalchemy import CHAR, DECIMAL, Enum, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, TimestampMixin
 
@@ -31,6 +31,7 @@ class User(Base, TimestampMixin):
         Enum("active", "inactive", "blocked", name="enum_user_status"),
         nullable=False, default="active"
     )
+    foto_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     saldo: Mapped[float] = mapped_column(DECIMAL(10, 2), nullable=False, default=0.00)
     nivel: Mapped[int] = mapped_column(nullable=False, default=1)
     xp_total: Mapped[int] = mapped_column(nullable=False, default=0)

@@ -3,7 +3,6 @@ const API = window.location.hostname === 'localhost'
   : 'https://ecodrop-production.up.railway.app';
 const STORAGE_TOKEN_KEY = "access_token";
 const STORAGE_USER_KEY = "ecodrop_user";
-const STORAGE_PROFILE_PHOTO_PREFIX = "ecodrop_profile_photo_";
 const MAX_PROFILE_PHOTO_SIZE = 2 * 1024 * 1024;
 
 const DEFAULT_POINTS = {
@@ -104,10 +103,6 @@ function saveSession(token, user) {
 function clearSession() {
   localStorage.removeItem(STORAGE_TOKEN_KEY);
   localStorage.removeItem(STORAGE_USER_KEY);
-}
-
-function getProfilePhotoKey(user = usuarioLogado || getStoredUser()) {
-  return `${STORAGE_PROFILE_PHOTO_PREFIX}${user?.id || "guest"}`;
 }
 
 function getStoredUser() {
@@ -219,6 +214,15 @@ function formatDateTime(value) {
   });
 }
 
+function capitalizeName(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
 function formatPhone(value) {
   const digits = String(value || "").replace(/\D/g, "");
 
@@ -328,13 +332,14 @@ function getLevelLabel(user) {
 function updateProfilePhoto(user = usuarioLogado || getStoredUser()) {
   const avatar = document.getElementById("profile-photo-preview")?.parentElement;
   const preview = document.getElementById("profile-photo-preview");
+  const placeholder = document.getElementById("profile-photo-placeholder");
   const removeButton = document.getElementById("profile-photo-remove");
 
   if (!avatar || !preview) {
     return;
   }
 
-  const photo = localStorage.getItem(getProfilePhotoKey(user));
+  const photo = user?.foto_url;
 
   if (photo) {
     preview.src = photo;
@@ -342,6 +347,10 @@ function updateProfilePhoto(user = usuarioLogado || getStoredUser()) {
   } else {
     preview.removeAttribute("src");
     avatar.classList.remove("has-photo");
+
+    if (placeholder) {
+      placeholder.textContent = user?.nome?.trim()?.charAt(0)?.toUpperCase() || "🧑‍🌿";
+    }
   }
 
   if (removeButton) {
@@ -357,6 +366,17 @@ function openProfilePhotoPicker() {
   }
 
   document.getElementById("profile-photo-input")?.click();
+}
+
+async function salvarFotoPerfil(fotoUrl, successMessage) {
+  try {
+    const result = await api.updateFoto(fotoUrl);
+    saveSession(getStoredToken(), result);
+    hydrateUser(result);
+    showToast(successMessage);
+  } catch (error) {
+    showToast(resolveErrorMessage(error, "Não foi possível atualizar a foto de perfil."));
+  }
 }
 
 function alterarFotoPerfil(event) {
@@ -381,11 +401,9 @@ function alterarFotoPerfil(event) {
 
   const reader = new FileReader();
 
-  reader.onload = () => {
-    localStorage.setItem(getProfilePhotoKey(), reader.result);
-    updateProfilePhoto();
+  reader.onload = async () => {
+    await salvarFotoPerfil(reader.result, "Foto de perfil atualizada.");
     input.value = "";
-    showToast("Foto de perfil atualizada.");
   };
 
   reader.onerror = () => {
@@ -396,10 +414,8 @@ function alterarFotoPerfil(event) {
   reader.readAsDataURL(file);
 }
 
-function removerFotoPerfil() {
-  localStorage.removeItem(getProfilePhotoKey());
-  updateProfilePhoto();
-  showToast("Foto de perfil removida.");
+async function removerFotoPerfil() {
+  await salvarFotoPerfil(null, "Foto de perfil removida.");
 }
 
 function updateHome(user) {
@@ -411,9 +427,9 @@ function updateHome(user) {
 }
 
 function updateProfile(user) {
-  const fullName = `${user.nome} ${user.sobrenome}`.trim();
+  const fullName = capitalizeName(`${user.nome} ${user.sobrenome}`);
 
-  document.getElementById("perf-nome").innerText = user.nome;
+  document.getElementById("perf-nome").innerText = capitalizeName(user.nome);
   document.getElementById("perf-nivel").innerText = getLevelLabel(user);
   document.getElementById("p-nome").innerText = fullName;
   document.getElementById("p-email").innerText = user.email;

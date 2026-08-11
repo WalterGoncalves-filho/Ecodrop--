@@ -10,6 +10,10 @@
 
 ---
 
+# Idioma
+
+Sempre utilize o português Brasileiro para  a interação com o dev 
+
 ## Stack Tecnológica
 
 ### Backend

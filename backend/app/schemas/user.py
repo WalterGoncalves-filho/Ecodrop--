@@ -56,6 +56,7 @@ class UserResponse(BaseModel):
     saldo: float
     xp_total: int
     nivel: int
+    foto_url: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -65,6 +66,24 @@ class UserStats(BaseModel):
     nivel: int
     total_agendamentos: int
     missoes_concluidas: int
+
+
+MAX_PHOTO_BASE64_LENGTH = 3 * 1024 * 1024  # ~2MB de imagem em base64
+
+
+class UpdatePhotoRequest(BaseModel):
+    foto_url: str | None = None
+
+    @field_validator("foto_url")
+    @classmethod
+    def validate_foto_url(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
+        if not v.startswith("data:image/"):
+            raise ValueError("Formato de imagem inválido")
+        if len(v) > MAX_PHOTO_BASE64_LENGTH:
+            raise ValueError("Imagem muito grande")
+        return v
 
 
 class ChangePasswordRequest(BaseModel):

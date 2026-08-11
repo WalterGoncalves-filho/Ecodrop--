@@ -192,9 +192,7 @@
   <!-- PERFIL -->
   <div class="screen" id="perfil">
     <div class="perf-hd">
-      <div class="hd-row" style="justify-content:center;margin-bottom:14px">
-        <img src="assets/Logo.png" alt="EcoDrop" class="screen-logo"/>
-      </div>
+      <img src="assets/Logo.png" alt="EcoDrop" class="perf-hd-logo"/>
       <button class="perf-av" type="button" onclick="openProfilePhotoPicker()" aria-label="Alterar foto de perfil">
         <span id="profile-photo-placeholder">🧑‍🌿</span>
         <img id="profile-photo-preview" alt="Foto de perfil"/>
@@ -221,7 +219,7 @@
         <div class="info-r" onclick="showToast('🔔 Notificações configuradas!')"><div class="info-ico">🔔</div><div><h4>Notificações</h4><p>Vouchers e novidades</p></div></div>
         <div class="info-r" onclick="openProfileEditModal()"><div class="info-ico">✏️</div><div><h4>Editar dados</h4><p>Atualizar informações da sua conta</p></div></div>
         <div class="info-r" onclick="openPasswordModal()"><div class="info-ico">🔒</div><div><h4>Segurança</h4><p>Alterar senha com confirmação</p></div></div>
-        <div class="info-r" onclick="showToast('📄 Termos de Uso abertos!')"><div class="info-ico">📄</div><div><h4>Termos de Uso</h4><p>Política de privacidade</p></div></div>
+        <div class="info-r" onclick="openModal('mod-terms')"><div class="info-ico">📄</div><div><h4>Termos de Uso</h4><p>Política de privacidade</p></div></div>
       </div>
       <button class="logout-btn" onclick="fazerLogout()">Sair da conta</button>
     </div>
@@ -354,6 +352,23 @@
       <div class="fg"><label>CELULAR</label><input type="text" id="phone-telefone" placeholder="(00) 00000-0000" maxlength="15" oninput="mTel(this)"/></div>
       <button class="btn-primary" id="phone-save-btn" onclick="salvarCelular()">Salvar celular</button>
       <button class="btn-sec" onclick="closePhoneModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="modal-ov" id="mod-terms" onclick="closeModal('mod-terms')">
+    <div class="modal-sh" onclick="event.stopPropagation()">
+      <div class="mhandle"></div>
+      <div class="mtag">📄 Termos de Uso</div>
+      <h2>Termos de Uso e Política de Privacidade</h2>
+      <div class="section-stack">
+        <p>Ao usar o EcoDrop, você concorda com os termos abaixo:</p>
+        <p><strong>1. Cadastro:</strong> as informações fornecidas (CPF, e-mail, telefone) devem ser verídicas e são usadas exclusivamente para identificação nos pontos de coleta e no totem.</p>
+        <p><strong>2. Eco Points:</strong> os pontos (VoucherVerde) são gerados a partir de entregas confirmadas por um operador e não possuem valor monetário direto, sendo resgatáveis apenas em benefícios de parceiros cadastrados.</p>
+        <p><strong>3. Privacidade:</strong> seus dados não são compartilhados com terceiros sem consentimento, exceto quando exigido por lei.</p>
+        <p><strong>4. Responsabilidades:</strong> o usuário é responsável pela precisão das entregas registradas; entregas fraudulentas podem levar ao bloqueio da conta.</p>
+        <p><strong>5. Alterações:</strong> estes termos podem ser atualizados periodicamente, e o uso continuado do app implica aceite das novas condições.</p>
+      </div>
+      <button class="btn-sec" onclick="closeModal('mod-terms')">Fechar</button>
     </div>
   </div>
 
