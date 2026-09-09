@@ -44,3 +44,6 @@ class User(Base, TimestampMixin):
     tickets: Mapped[list["TicketSuporte"]] = relationship(back_populates="usuario")  # noqa: F821
     operadores: Mapped[list["OperadorPonto"]] = relationship(back_populates="usuario")  # noqa: F821
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(back_populates="usuario")  # noqa: F821
+    rankings: Mapped[list["Ranking"]] = relationship(back_populates="usuario")  # noqa: F821
+    push_tokens: Mapped[list["PushToken"]] = relationship(back_populates="usuario")  # noqa: F821
+    notifications: Mapped[list["Notification"]] = relationship(back_populates="usuario")  # noqa: F821

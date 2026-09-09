@@ -32,7 +32,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"] if settings.CORS_ALLOW_ALL else [o.strip() for o in settings.ALLOWED_ORIGINS.split(",")],
+    allow_origins=["*", "https://ecodrop-app.vercel.app", "exp://127.0.0.1:8081"] if settings.CORS_ALLOW_ALL else [o.strip() for o in settings.ALLOWED_ORIGINS.split(",")] + ["https://ecodrop-app.vercel.app", "exp://127.0.0.1:8081"],
     allow_credentials=False if settings.CORS_ALLOW_ALL else True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -48,7 +48,12 @@ def health():
     return {"status": "ok", "version": "2.0.0"}
 
 
-from app.routers import auth, users, vouchers, coletas, missoes, parceiros, totem, deliveries, suporte, admin
+@app.get("/app/version", tags=["health"], summary="App Version")
+def get_app_version():
+    return {"version": "2.0.0", "min_version": "1.0.0"}
+
+
+from app.routers import auth, users, vouchers, coletas, missoes, parceiros, totem, deliveries, suporte, admin, ranking, notifications
 
 app.include_router(auth.router)
 app.include_router(users.router)
@@ -60,3 +65,5 @@ app.include_router(totem.router)
 app.include_router(deliveries.router)
 app.include_router(suporte.router)
 app.include_router(admin.router)
+app.include_router(ranking.router)
+app.include_router(notifications.router)

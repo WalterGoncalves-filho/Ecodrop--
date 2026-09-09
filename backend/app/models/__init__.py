@@ -7,6 +7,9 @@ from app.models.missao import Missao, MissaoUsuario, BonusMensal
 from app.models.parceiro import Parceiro, BeneficioParceiro, ResgateVoucher
 from app.models.suporte import TicketSuporte, InteracaoSuporte
 from app.models.refresh_token import RefreshToken
+from app.models.ranking import Ranking
+from app.models.push_token import PushToken
+from app.models.notification import Notification
 
 __all__ = [
     "Base", "TimestampMixin", "CreatedAtMixin",
@@ -18,4 +21,5 @@ __all__ = [
     "Parceiro", "BeneficioParceiro", "ResgateVoucher",
     "TicketSuporte", "InteracaoSuporte",
     "RefreshToken",
+    "Ranking", "PushToken", "Notification",
 ]

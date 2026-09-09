@@ -186,9 +186,20 @@ def revisar_entrega(
         from app.services.missao_service import atualizar_missoes_por_entrega
         atualizar_missoes_por_entrega(db, entrega.usuario_id, entrega.itens)
 
+        # Atualizar ranking
+        from app.services.ranking_service import atualizar_ranking
+        atualizar_ranking(db, usuario.id, pontos=total_pontos, xp=total_pontos, entregas_count=1)
+
+        # Notificações
+        from app.services.notification_service import criar_notificacao, enviar_push
+        msg = f"Sua entrega {entrega.protocolo} foi confirmada! Você ganhou {total_pontos} XP e pontos."
+        criar_notificacao(db, usuario.id, "Entrega Confirmada \U0001f389", msg, "entrega_confirmada")
+        enviar_push(db, usuario.id, "Entrega Confirmada \U0001f389", msg)
+
         db.commit()
 
     else:
+
         db.commit()
 
     return listar_pendentes_operador(db, operator_id, role)
