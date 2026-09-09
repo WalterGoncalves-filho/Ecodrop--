@@ -9,3 +9,10 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+
+# Mobile / React Native
+.expo/
+*.jks
+*.p12
+*.key
+*.mobileprovision

@@ -1,6 +1,6 @@
-const API = window.location.hostname === 'localhost'
+const API = window.CONFIG?.API_URL || (window.location.hostname === 'localhost'
   ? 'http://localhost:8000'
-  : 'https://ecodrop-production.up.railway.app';
+  : 'https://ecodrop-api-659491706929.southamerica-east1.run.app');
 const STORAGE_TOKEN_KEY = "access_token";
 const STORAGE_USER_KEY = "ecodrop_user";
 const MAX_PROFILE_PHOTO_SIZE = 2 * 1024 * 1024;

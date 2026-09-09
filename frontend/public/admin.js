@@ -1,6 +1,7 @@
-const API = window.location.hostname === 'localhost'
+// Busca a URL da variável global window.CONFIG (injetada) ou usa o padrão
+const API = window.CONFIG?.API_URL || (window.location.hostname === 'localhost'
   ? 'http://localhost:8000'
-  : 'https://ecodrop-production.up.railway.app';
+  : 'https://ecodrop-api-659491706929.southamerica-east1.run.app');
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const token = () => localStorage.getItem('admin_token');

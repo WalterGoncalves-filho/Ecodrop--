@@ -1,6 +1,6 @@
-const API_BASE = window.location.hostname === 'localhost'
+const API_BASE = window.CONFIG?.API_URL || (window.location.hostname === 'localhost'
   ? 'http://localhost:8000'
-  : 'https://ecodrop-api-659491706929.southamerica-east1.run.app';
+  : 'https://ecodrop-api-659491706929.southamerica-east1.run.app');
 
 const api = {
   _getToken() { return localStorage.getItem('access_token'); },
