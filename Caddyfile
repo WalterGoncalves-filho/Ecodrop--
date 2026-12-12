@@ -1,6 +1,0 @@
-app.68-211-112-136.sslip.io {
-  reverse_proxy frontend:80 
-}
-api.68-211-112-136.sslip.io { 
-  reverse_proxy backend:8000
-}    
