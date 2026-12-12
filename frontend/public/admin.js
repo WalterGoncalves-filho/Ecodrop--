@@ -1,6 +1,9 @@
-const API = window.location.hostname === 'localhost'
-  ? 'http://localhost:8000'
-  : 'https://ecodrop-production.up.railway.app';
+const API = (
+  window.ENV?.API_BASE ||
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
+    : `${window.location.protocol}//${window.location.hostname.replace(/^app\./, 'api.')}`)
+).replace(/\/+$/, '');
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const token = () => localStorage.getItem('admin_token');
